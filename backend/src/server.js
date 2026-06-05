@@ -55,10 +55,10 @@ async function refreshStale() {
   }
 }
 
-// Run expiry cleanup in the background every 1 minute
-setInterval(() => {
-  refreshStale().catch(err => console.error("Error in background expiry job:", err));
-}, 60000);
+// Run expiry cleanup lazily on endpoints instead of a background interval to save Neon DB compute hours
+// setInterval(() => {
+//   refreshStale().catch(err => console.error("Error in background expiry job:", err));
+// }, 60000);
 
 app.get("/api/health", (_req, res) => {
   res.json({ ok: true });
