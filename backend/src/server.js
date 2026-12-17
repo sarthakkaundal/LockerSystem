@@ -33,7 +33,7 @@ const validateBody = (schema) => (req, res, next) => {
     next();
   } catch (e) {
     if (e instanceof z.ZodError) {
-      return res.status(400).json({ error: e.errors[0]?.message || "Invalid input." });
+      return res.status(400).json({ error: (e.issues ?? e.errors)?.[0]?.message || "Invalid input." });
     }
     return res.status(400).json({ error: "Invalid input." });
   }
